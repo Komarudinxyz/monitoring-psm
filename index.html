@@ -177,12 +177,14 @@ header.top p.small{font-size:12.5px;margin-top:2px}
 .tile .l{margin-top:4px;font-size:11.5px;color:var(--dim);line-height:1.3}
 .tile.ok .n{color:var(--good)} .tile.no .n{color:var(--bad)} .tile.mt .n{color:var(--dim)}
 
-/* Matriks ACV per Jabatan per Item di dalam kartu hero QTY: tabel
-   panjang di samping persen besar (kiri persen/target/penjualan/GAP,
-   kanan item x Crew/ACOS/COS), layar sempit menumpuk ke bawah dan
-   tabel tetap muat tanpa scroll menyamping. */
+/* Matriks Tercapai per Jabatan per Item di dalam kartu hero QTY:
+   tabel memanjang ke samping di samping persen besar (kiri persen/
+   target/penjualan/GAP, kanan item x Crew/ACOS/COS berisi jumlah
+   karyawan tercapai/total bertarget + % tercapai kecil) dengan porsi
+   ruang lebih besar agar kolomnya lega di layar lebar; layar sempit
+   menumpuk ke bawah dan tabel tetap muat tanpa scroll menyamping. */
 .hero-body.has-matrix{display:grid;align-items:start;gap:18px;
-  grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr)}
+  grid-template-columns:minmax(0,.92fr) minmax(460px,1.08fr)}
 .hero-main{min-width:0}
 .hero-body.has-matrix .tiles.qty .tile .n{font-size:clamp(22px,3.2vw,36px)}
 .hero-matrix{min-width:0;margin-top:8px;background:var(--surface);
@@ -193,14 +195,14 @@ header.top p.small{font-size:12.5px;margin-top:2px}
 .hero-matrix-head h3{margin:0;font-family:"Barlow Condensed","Barlow",sans-serif;
   font-size:21px;font-weight:700;line-height:1.1}
 .hero-matrix-head span{flex-shrink:0;font-size:11.5px;font-weight:700;color:var(--dim)}
-.hero-matrix table{table-layout:fixed;width:100%;font-size:13px}
-.hero-matrix th:nth-child(1){width:40%}
+.hero-matrix table{table-layout:fixed;width:100%;font-size:13.5px}
+.hero-matrix th:nth-child(1){width:31%}
 .hero-matrix th:nth-child(2),.hero-matrix th:nth-child(3),
-.hero-matrix th:nth-child(4){width:20%}
+.hero-matrix th:nth-child(4){width:23%}
 .hero-matrix thead th{background:var(--head-sub-grad);text-align:center;padding:7px 4px}
 .hero-matrix thead th.l{text-align:left;padding-left:9px}
 .hero-matrix thead th.jm-col-sel{box-shadow:inset 0 -3.5px 0 #ffffff}
-.hero-matrix td{padding:3.5px 3px;text-align:center}
+.hero-matrix td{padding:4.5px 4px;text-align:center}
 .hero-matrix td.jm-item{text-align:left;font-weight:700;white-space:normal;
   overflow-wrap:break-word;line-height:1.2;padding-left:8px}
 .hero-matrix .jm-short{display:none}
@@ -208,15 +210,18 @@ header.top p.small{font-size:12.5px;margin-top:2px}
 .hero-matrix td.jm-col-sel{background:var(--selected-bg)}
 .hero-matrix .acv-cell{display:block;border-radius:8px;padding:4px 2px;
   font-weight:800;line-height:1.25;white-space:nowrap}
+.hero-matrix .acv-cell b{font-size:15.5px;letter-spacing:-.01em}
+.hero-matrix .acv-cell small{display:block;font-size:11px;font-weight:700;
+  line-height:1.2;opacity:.78}
 .hero-matrix .acv-cell.hi{background:var(--good-bg);color:var(--good-ink)}
 .hero-matrix .acv-cell.mid{background:var(--warn-bg);color:var(--warn-ink)}
 .hero-matrix .acv-cell.low{background:var(--heat-low-bg);color:var(--heat-low-ink)}
 .hero-matrix .acv-cell.vlow{background:var(--bad-bg);color:var(--bad-ink)}
 .hero-matrix .acv-cell.dim{background:var(--dim-bg);color:var(--dim)}
-@media(min-width:861px){
+@media(min-width:921px){
   .hero-body.has-matrix .hero-main{align-self:center}
 }
-@media(max-width:860px){
+@media(max-width:920px){
   .hero-body.has-matrix{grid-template-columns:minmax(0,1fr);gap:14px}
   .hero-matrix{margin-top:2px}
 }
@@ -228,6 +233,7 @@ header.top p.small{font-size:12.5px;margin-top:2px}
   .hero-matrix .jm-full{display:none}
   .hero-matrix .jm-short{display:inline}
   .hero-matrix .acv-cell{padding:4px 1px}
+  .hero-matrix .acv-cell b{font-size:13px}
 }
 
 /* Rekap QTY per AC & Detail Item, di bawah kartu total */
@@ -1171,13 +1177,17 @@ function fmtGapVal(v){
   return (v>0?"+":(v<0?"-":""))+fmtColVal(Math.abs(v));
 }
 
-/* Matriks ACV per Jabatan per Item untuk kartu hero QTY: baris SEMUA
-   item pada Bulan+Week/MTD terpilih (filter Item hanya menandai baris
-   terpilih, baris lain tetap tampil), kolom Crew/ACOS/COS (filter
-   Jabatan/Nama tidak menghilangkan kolom). Nilai sel dari data per NIK
-   (QTY Kasir): total aktual jabatan itu untuk item itu dibagi total
-   targetnya, memakai sel efektif yang sama dengan Detail per Karyawan
-   (effCell). Cakupan karyawan mengikuti filter AC/Toko. Mode Rp dan
+/* Matriks Tercapai per Jabatan per Item untuk kartu hero QTY: baris
+   SEMUA item pada Bulan+Week/MTD terpilih (filter Item hanya menandai
+   baris terpilih, baris lain tetap tampil), kolom Crew/ACOS/COS
+   (filter Jabatan/Nama tidak menghilangkan kolom). Isi sel adalah
+   JUMLAH karyawan jabatan itu yang tercapai untuk item itu (ACV per
+   NIK >= 100%) dari total karyawan jabatan itu yang bertarget untuk
+   item itu, plus % tercapai kecil di bawahnya — definisi tercapai dan
+   sel efektif (effCell: sel kosong memakai target kasir toko yang
+   sama dengan aktual 0, tanpa target tidak dihitung) sama persis
+   dengan Rekap per Jabatan / Detail per Karyawan, BUKAN persen ACV
+   QTY Kasir. Cakupan karyawan mengikuti filter AC/Toko. Mode Rp dan
    periode tanpa data per NIK (Jan-Sep, YTD, Desember Week 3/4) tidak
    menampilkan matriks. */
 function jabatanMatrixHtml(){
@@ -1191,22 +1201,23 @@ function jabatanMatrixHtml(){
     return true;
   });
   var selItem=parseInt(fItem.value,10);
-  var html='<div class="hero-matrix" aria-label="ACV per jabatan per item">'+
-    '<div class="hero-matrix-head"><h3>ACV per Jabatan per Item</h3>'+
-    '<span>QTY Kasir</span></div>'+
+  var html='<div class="hero-matrix" aria-label="Tercapai per jabatan per item">'+
+    '<div class="hero-matrix-head"><h3>Tercapai per Jabatan per Item</h3>'+
+    '<span>jml karyawan</span></div>'+
     '<table><thead><tr><th class="l">Item</th>'+
     jabatanOrder.map(function(j){
       return '<th'+(fJabatan.value===j?' class="jm-col-sel"':'')+'>'+j+'</th>';
     }).join("")+
     '</tr></thead><tbody>';
   scope.forEach(function(i){
-    var sums=jabatanOrder.map(function(){return {target:0,act:0}});
+    var sums=jabatanOrder.map(function(){return {ok:0,total:0}});
     scopeRows.forEach(function(e){
       var j=jabatanOrder.indexOf(e[2]);
       if(j<0)return;
       var c=effCell(e,i);
       if(!c)return;
-      sums[j].target+=c[0]; sums[j].act+=c[1];
+      sums[j].total++;
+      if(acv(c)>=1)sums[j].ok++;
     });
     var tag=weekValue()==="mtd"?
       '<span class="week-tag">W'+itemWeek(i)+'</span>':"";
@@ -1215,14 +1226,17 @@ function jabatanMatrixHtml(){
       '<span class="jm-full">'+esc(ITEM_NAMES[i])+'</span>'+
       '<span class="jm-short">'+esc(ITEM_SHORT_ALL[i])+'</span>'+tag+'</td>';
     sums.forEach(function(s,j){
-      var v=s.target?s.act/s.target*100:null;
-      var cls=v==null?"dim":(v>=50?"hi":(v>=25?"mid":(v>=10?"low":"vlow")));
+      var v=s.total?s.ok/s.total*100:null;
+      var cls=v==null?"dim":(v>=20?"hi":(v>=10?"mid":(v>=3?"low":"vlow")));
       html+='<td'+(fJabatan.value===jabatanOrder[j]?' class="jm-col-sel"':'')+'>'+
         '<span class="acv-cell '+cls+'" title="'+
         esc(jabatanOrder[j]+" · "+itemLabel(i)+": "+
-          (v==null?"tidak ada target kasir":
-            "aktual "+fmtN(s.act)+" / target "+fmtN(s.target)+" QTY Kasir"))+
-        '">'+(v==null?"-":fmtPct(v))+'</span></td>';
+          (v==null?"tidak ada karyawan bertarget":
+            fmtInt(s.ok)+" dari "+fmtInt(s.total)+" karyawan tercapai ("+
+            fmtPct(v)+"), "+fmtInt(s.total-s.ok)+" tidak tercapai"))+
+        '">'+(v==null?"-":
+          "<b>"+fmtInt(s.ok)+"/"+fmtInt(s.total)+"</b><small>"+fmtPct(v)+"</small>")+
+        '</span></td>';
     });
     html+='</tr>';
   });
@@ -1261,9 +1275,9 @@ function render(){
                "AYF · "+stores.length+" toko");
   var hero=$("hero");
   hero.className="hero"+(oneStore?" one":"");
-  /* Matriks ACV per jabatan per item menyatu di kartu hero QTY, di
-     samping persen besar; mode Rp/tanpa data per NIK string kosong dan
-     kartu tampil seperti semula. */
+  /* Matriks jumlah karyawan tercapai per jabatan per item menyatu di
+     kartu hero QTY, di samping persen besar; mode Rp/tanpa data per
+     NIK string kosong dan kartu tampil seperti semula. */
   var matrixHtml=jabatanMatrixHtml();
   hero.innerHTML=
     '<div class="hero-top"><span class="badge" style="background:'+(oneStore?storeColor(fToko.value):"linear-gradient(90deg,#d90429,#ff6b1a)")+'">'+
