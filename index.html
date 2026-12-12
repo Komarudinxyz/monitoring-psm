@@ -178,62 +178,100 @@ header.top p.small{font-size:12.5px;margin-top:2px}
 .tile.ok .n{color:var(--good)} .tile.no .n{color:var(--bad)} .tile.mt .n{color:var(--dim)}
 
 /* Matriks Tercapai per Jabatan per Item di dalam kartu hero QTY:
-   tabel memanjang ke samping di samping persen besar (kiri persen/
-   target/penjualan/GAP, kanan item x Crew/ACOS/COS berisi jumlah
-   karyawan tercapai/total bertarget + % tercapai kecil) dengan porsi
-   ruang lebih besar agar kolomnya lega di layar lebar; layar sempit
-   menumpuk ke bawah dan tabel tetap muat tanpa scroll menyamping. */
-.hero-body.has-matrix{display:grid;align-items:start;gap:18px;
-  grid-template-columns:minmax(0,.92fr) minmax(460px,1.08fr)}
+   tabel memanjang penuh di BAWAH persen besar + tile Target/
+   Penjualan/GAP, kolomnya item (10 item sebaris) dan baris ke bawah
+   jabatan (Crew/ACOS/COS), berisi jumlah karyawan tercapai/total
+   bertarget + % tercapai kecil. Ukurannya disesuaikan agar muat
+   1 layar: di HP nama item ditulis vertikal dan angka tercapai/total
+   ditumpuk seperti pecahan, jadi tidak ada scroll menyamping.
+   MTD (20-40 item) dipecah per 10 item/Week agar tetap muat. */
 .hero-main{min-width:0}
-.hero-body.has-matrix .tiles.qty .tile .n{font-size:clamp(22px,3.2vw,36px)}
-.hero-matrix{min-width:0;margin-top:8px;background:var(--surface);
-  border:1px solid var(--border);border-radius:14px;padding:11px 12px 9px;
+.hero-matrix{min-width:0;margin-top:14px;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;padding:12px 12px 10px;
   box-shadow:0 4px 14px rgba(23,32,42,.10)}
 .hero-matrix-head{display:flex;align-items:baseline;justify-content:space-between;
   gap:8px;margin-bottom:8px}
 .hero-matrix-head h3{margin:0;font-family:"Barlow Condensed","Barlow",sans-serif;
   font-size:21px;font-weight:700;line-height:1.1}
 .hero-matrix-head span{flex-shrink:0;font-size:11.5px;font-weight:700;color:var(--dim)}
+.hero-matrix .jm-chunk+.jm-chunk{margin-top:12px}
+.hero-matrix .jm-chunk-label{margin:0 0 5px;font-family:"Barlow Condensed","Barlow",sans-serif;
+  font-size:15px;font-weight:700;letter-spacing:.03em;color:var(--f-week-ink)}
 .hero-matrix table{table-layout:fixed;width:100%;font-size:13.5px}
-.hero-matrix th:nth-child(1){width:31%}
-.hero-matrix th:nth-child(2),.hero-matrix th:nth-child(3),
-.hero-matrix th:nth-child(4){width:23%}
-.hero-matrix thead th{background:var(--head-sub-grad);text-align:center;padding:7px 4px}
-.hero-matrix thead th.l{text-align:left;padding-left:9px}
+.hero-matrix th:first-child{width:88px}
+.hero-matrix thead th{background:var(--head-sub-grad);text-align:center;
+  padding:8px 3px;font-size:12.5px;line-height:1.15;white-space:normal;
+  overflow-wrap:break-word;vertical-align:middle}
+.hero-matrix thead th.l{text-align:left;padding-left:10px}
 .hero-matrix thead th.jm-col-sel{box-shadow:inset 0 -3.5px 0 #ffffff}
-.hero-matrix td{padding:4.5px 4px;text-align:center}
-.hero-matrix td.jm-item{text-align:left;font-weight:700;white-space:normal;
-  overflow-wrap:break-word;line-height:1.2;padding-left:8px}
-.hero-matrix .jm-short{display:none}
-.hero-matrix tr.selected td{background:var(--selected-bg)}
+.hero-matrix .jm-jab-short{display:none}
+.hero-matrix td{padding:4px 3px;text-align:center}
+.hero-matrix tbody th.jm-jabatan{text-align:left;font-size:14px;font-weight:700;
+  padding:4px 6px 4px 10px;white-space:nowrap}
+.hero-matrix tr.selected td,.hero-matrix tr.selected th.jm-jabatan{background:var(--selected-bg)}
 .hero-matrix td.jm-col-sel{background:var(--selected-bg)}
 .hero-matrix .acv-cell{display:block;border-radius:8px;padding:4px 2px;
   font-weight:800;line-height:1.25;white-space:nowrap}
-.hero-matrix .acv-cell b{font-size:15.5px;letter-spacing:-.01em}
+.hero-matrix .acv-cell b{font-size:16px;letter-spacing:-.01em}
+.hero-matrix .acv-cell .jm-den{font-size:13px;font-weight:700;opacity:.72}
+.hero-matrix .acv-cell .jm-den i{font-style:normal}
 .hero-matrix .acv-cell small{display:block;font-size:11px;font-weight:700;
   line-height:1.2;opacity:.78}
-.hero-matrix .acv-cell.hi{background:var(--good-bg);color:var(--good-ink)}
-.hero-matrix .acv-cell.mid{background:var(--warn-bg);color:var(--warn-ink)}
-.hero-matrix .acv-cell.low{background:var(--heat-low-bg);color:var(--heat-low-ink)}
-.hero-matrix .acv-cell.vlow{background:var(--bad-bg);color:var(--bad-ink)}
+/* Matriks jabatan ini saja, warna bloknya bertingkat gradasi merah
+   ke hijau: di bawah 25% merah tua, 25-49,99% oranye, 50-79,99%
+   kuning, 80-94,99% hijau muda, 95% ke atas hijau solid. Pita
+   95% ke atas paling menonjol dibanding pita lain: satu-satunya
+   yang memakai garis tepi terang + bayangan, pita lain flat.
+   Tulisan angka dan persen mengikuti warna tinta pitanya (putih di
+   pita gelap merah tua/hijau solid, tinta gelap di pita terang)
+   agar tetap terbaca. */
+.hero-matrix .acv-cell small{font-weight:800;opacity:1}
+.hero-matrix .acv-cell.jm-b0{background:linear-gradient(135deg,#b91c1c,#7f1d1d);
+  color:#ffffff}
+.hero-matrix .acv-cell.jm-b25{background:linear-gradient(135deg,#fdba74,#fb923c);
+  color:#431407}
+.hero-matrix .acv-cell.jm-b50{background:linear-gradient(135deg,#fde047,#facc15);
+  color:#713f12}
+.hero-matrix .acv-cell.jm-b80{background:linear-gradient(135deg,#86efac,#4ade80);
+  color:#14532d}
+.hero-matrix .acv-cell.jm-b95{background:linear-gradient(135deg,#00b36b,#007a4d);
+  color:#ffffff;box-shadow:inset 0 0 0 2px #34d399,0 3px 10px rgba(0,150,90,.45)}
+.hero-matrix .acv-cell.jm-b95 .jm-den{opacity:.92}
 .hero-matrix .acv-cell.dim{background:var(--dim-bg);color:var(--dim)}
-@media(min-width:921px){
-  .hero-body.has-matrix .hero-main{align-self:center}
-}
-@media(max-width:920px){
-  .hero-body.has-matrix{grid-template-columns:minmax(0,1fr);gap:14px}
-  .hero-matrix{margin-top:2px}
-}
 @media(max-width:760px){
-  .hero-matrix{padding:10px 9px 7px}
-  .hero-matrix table{font-size:12.5px}
-  .hero-matrix td{padding:3px 2px}
-  .hero-matrix td.jm-item{padding-left:5px}
-  .hero-matrix .jm-full{display:none}
-  .hero-matrix .jm-short{display:inline}
-  .hero-matrix .acv-cell{padding:4px 1px}
-  .hero-matrix .acv-cell b{font-size:13px}
+  /* HP: 10 kolom item + kolom jabatan muat 1 layar tanpa geser
+     menyamping — nama item vertikal, tercapai/total bertumpuk. */
+  .hero-matrix{margin-top:12px;padding:10px 7px 8px}
+  .hero-matrix-head{margin-bottom:6px}
+  .hero-matrix-head h3{font-size:19px}
+  .hero-matrix-head span{font-size:10.5px}
+  .hero-matrix .jm-chunk+.jm-chunk{margin-top:10px}
+  .hero-matrix .jm-chunk-label{font-size:13.5px;margin-bottom:3px}
+  .hero-matrix table{font-size:12px}
+  .hero-matrix th:first-child{width:45px}
+  .hero-matrix thead th{padding:6px 1px;font-family:"Barlow Condensed","Barlow",sans-serif;
+    font-size:11.5px;letter-spacing:.02em;vertical-align:bottom}
+  .hero-matrix thead th.l{padding-left:5px;vertical-align:middle}
+  .hero-matrix .jm-jab-full{display:none}
+  .hero-matrix .jm-jab-short{display:inline}
+  .hero-matrix th.jm-item-head span{display:inline-block;writing-mode:vertical-rl;
+    transform:rotate(180deg);white-space:nowrap;line-height:1}
+  .hero-matrix td{padding:2.5px 1.5px}
+  .hero-matrix tbody th.jm-jabatan{padding:2.5px 2px 2.5px 5px;
+    font-family:"Barlow Condensed","Barlow",sans-serif;font-size:13px;letter-spacing:.01em}
+  .hero-matrix .acv-cell{padding:3px 0 2px;border-radius:6px;line-height:1.15}
+  .hero-matrix .acv-cell b{display:block;font-size:13.5px;line-height:1.1}
+  .hero-matrix .acv-cell .jm-den{display:block;margin:1px 3px 0;padding-top:1px;
+    border-top:1px solid currentColor;font-size:10px;line-height:1.15}
+  .hero-matrix .acv-cell .jm-den i{display:none}
+  .hero-matrix .acv-cell small{margin-top:1px;font-size:8.5px;letter-spacing:-.02em}
+}
+@media(max-width:400px){
+  .hero-matrix th:first-child{width:41px}
+  .hero-matrix thead th{font-size:11px}
+  .hero-matrix tbody th.jm-jabatan{font-size:12px;padding-left:4px}
+  .hero-matrix .acv-cell b{font-size:12.5px}
+  .hero-matrix .acv-cell .jm-den{margin-left:2px;margin-right:2px;font-size:9.5px}
 }
 
 /* Rekap QTY per AC & Detail Item, di bawah kartu total */
@@ -1177,18 +1215,21 @@ function fmtGapVal(v){
   return (v>0?"+":(v<0?"-":""))+fmtColVal(Math.abs(v));
 }
 
-/* Matriks Tercapai per Jabatan per Item untuk kartu hero QTY: baris
-   SEMUA item pada Bulan+Week/MTD terpilih (filter Item hanya menandai
-   baris terpilih, baris lain tetap tampil), kolom Crew/ACOS/COS
-   (filter Jabatan/Nama tidak menghilangkan kolom). Isi sel adalah
-   JUMLAH karyawan jabatan itu yang tercapai untuk item itu (ACV per
-   NIK >= 100%) dari total karyawan jabatan itu yang bertarget untuk
-   item itu, plus % tercapai kecil di bawahnya — definisi tercapai dan
-   sel efektif (effCell: sel kosong memakai target kasir toko yang
+/* Matriks Tercapai per Jabatan per Item untuk kartu hero QTY: tabel
+   memanjang penuh di BAWAH persen besar + tile Target/Penjualan/GAP.
+   Kolomnya SEMUA item pada Bulan+Week/MTD terpilih (filter Item hanya
+   menandai kolom terpilih, kolom lain tetap tampil), baris ke bawah
+   jabatan Crew/ACOS/COS (filter Jabatan hanya menandai barisnya).
+   Isi sel adalah JUMLAH karyawan jabatan itu yang tercapai untuk item
+   itu (ACV per NIK >= 100%) dari total karyawan jabatan itu yang
+   bertarget untuk item itu, plus % tercapai kecil — definisi tercapai
+   dan sel efektif (effCell: sel kosong memakai target kasir toko yang
    sama dengan aktual 0, tanpa target tidak dihitung) sama persis
    dengan Rekap per Jabatan / Detail per Karyawan, BUKAN persen ACV
-   QTY Kasir. Cakupan karyawan mengikuti filter AC/Toko. Mode Rp dan
-   periode tanpa data per NIK (Jan-Sep, YTD, Desember Week 3/4) tidak
+   QTY Kasir. Cakupan karyawan mengikuti filter AC/Toko. MTD berisi
+   20-40 item, jadi dipecah per 10 item (per Week) agar tiap tabel
+   tetap muat 1 layar tanpa scroll menyamping. Mode Rp dan periode
+   tanpa data per NIK (Jan-Sep, YTD, Desember Week 3/4) tidak
    menampilkan matriks. */
 function jabatanMatrixHtml(){
   if(isRp()||!hasNikData())return "";
@@ -1201,14 +1242,9 @@ function jabatanMatrixHtml(){
     return true;
   });
   var selItem=parseInt(fItem.value,10);
-  var html='<div class="hero-matrix" aria-label="Tercapai per jabatan per item">'+
-    '<div class="hero-matrix-head"><h3>Tercapai per Jabatan per Item</h3>'+
-    '<span>jml karyawan</span></div>'+
-    '<table><thead><tr><th class="l">Item</th>'+
-    jabatanOrder.map(function(j){
-      return '<th'+(fJabatan.value===j?' class="jm-col-sel"':'')+'>'+j+'</th>';
-    }).join("")+
-    '</tr></thead><tbody>';
+  /* Hitung sekali per item x jabatan, lalu render terbalik:
+     item menjadi kolom, jabatan menjadi baris. */
+  var sumsByItem={};
   scope.forEach(function(i){
     var sums=jabatanOrder.map(function(){return {ok:0,total:0}});
     scopeRows.forEach(function(e){
@@ -1219,28 +1255,52 @@ function jabatanMatrixHtml(){
       sums[j].total++;
       if(acv(c)>=1)sums[j].ok++;
     });
-    var tag=weekValue()==="mtd"?
-      '<span class="week-tag">W'+itemWeek(i)+'</span>':"";
-    html+='<tr'+(i===selItem?' class="selected"':'')+'>'+
-      '<td class="l jm-item" title="'+esc(itemLabel(i))+'">'+
-      '<span class="jm-full">'+esc(ITEM_NAMES[i])+'</span>'+
-      '<span class="jm-short">'+esc(ITEM_SHORT_ALL[i])+'</span>'+tag+'</td>';
-    sums.forEach(function(s,j){
-      var v=s.total?s.ok/s.total*100:null;
-      var cls=v==null?"dim":(v>=20?"hi":(v>=10?"mid":(v>=3?"low":"vlow")));
-      html+='<td'+(fJabatan.value===jabatanOrder[j]?' class="jm-col-sel"':'')+'>'+
-        '<span class="acv-cell '+cls+'" title="'+
-        esc(jabatanOrder[j]+" · "+itemLabel(i)+": "+
-          (v==null?"tidak ada karyawan bertarget":
-            fmtInt(s.ok)+" dari "+fmtInt(s.total)+" karyawan tercapai ("+
-            fmtPct(v)+"), "+fmtInt(s.total-s.ok)+" tidak tercapai"))+
-        '">'+(v==null?"-":
-          "<b>"+fmtInt(s.ok)+"/"+fmtInt(s.total)+"</b><small>"+fmtPct(v)+"</small>")+
-        '</span></td>';
-    });
-    html+='</tr>';
+    sumsByItem[i]=sums;
   });
-  return html+'</tbody></table></div>';
+  var chunks=[];
+  for(var c=0;c<scope.length;c+=10)chunks.push(scope.slice(c,c+10));
+  var html='<div class="hero-matrix" aria-label="Tercapai per jabatan per item">'+
+    '<div class="hero-matrix-head"><h3>Tercapai per Jabatan per Item</h3>'+
+    '<span>tercapai / total karyawan</span></div>';
+  chunks.forEach(function(chunk){
+    html+='<div class="jm-chunk">'+
+      (chunks.length>1?'<p class="jm-chunk-label">Week '+itemWeek(chunk[0])+'</p>':"")+
+      '<table><thead><tr><th class="l">'+
+      '<span class="jm-jab-full">Jabatan</span><span class="jm-jab-short">Jab.</span></th>'+
+      chunk.map(function(i){
+        return '<th class="jm-item-head'+(i===selItem?' jm-col-sel':'')+
+          '" title="'+esc(itemLabel(i))+'" aria-label="'+esc(itemLabel(i))+'"><span>'+
+          esc(ITEM_SHORT_ALL[i])+'</span></th>';
+      }).join("")+
+      '</tr></thead><tbody>';
+    jabatanOrder.forEach(function(jabatan,j){
+      html+='<tr'+(fJabatan.value===jabatan?' class="selected"':'')+'>'+
+        '<th scope="row" class="jm-jabatan">'+jabatan+'</th>';
+      chunk.forEach(function(i){
+        var s=sumsByItem[i][j];
+        var v=s.total?s.ok/s.total*100:null;
+        /* Pita warna blok: >=95 hijau solid paling menonjol,
+           80-94,99 hijau muda, 50-79,99 kuning, 25-49,99 oranye,
+           di bawah 25 merah tua. */
+        var cls=v==null?"dim":(v>=95?"jm-b95":v>=80?"jm-b80":
+          v>=50?"jm-b50":v>=25?"jm-b25":"jm-b0");
+        html+='<td'+(i===selItem?' class="jm-col-sel"':'')+'>'+
+          '<span class="acv-cell '+cls+'" title="'+
+          esc(jabatan+" · "+itemLabel(i)+": "+
+            (v==null?"tidak ada karyawan bertarget":
+              fmtInt(s.ok)+" dari "+fmtInt(s.total)+" karyawan tercapai ("+
+              fmtPct(v)+"), "+fmtInt(s.total-s.ok)+" tidak tercapai"))+
+          '">'+(v==null?"-":
+            "<b>"+fmtInt(s.ok)+'</b><span class="jm-den"><i>/</i>'+
+            fmtInt(s.total)+'</span><small>'+
+            fmtPct(v)+"</small>")+
+          '</span></td>';
+      });
+      html+='</tr>';
+    });
+    html+='</tbody></table></div>';
+  });
+  return html+'</div>';
 }
 
 function render(){
@@ -1276,8 +1336,9 @@ function render(){
   var hero=$("hero");
   hero.className="hero"+(oneStore?" one":"");
   /* Matriks jumlah karyawan tercapai per jabatan per item menyatu di
-     kartu hero QTY, di samping persen besar; mode Rp/tanpa data per
-     NIK string kosong dan kartu tampil seperti semula. */
+     kartu hero QTY, memanjang penuh di bawah persen besar + tile;
+     mode Rp/tanpa data per NIK string kosong dan kartu tampil
+     seperti semula. */
   var matrixHtml=jabatanMatrixHtml();
   hero.innerHTML=
     '<div class="hero-top"><span class="badge" style="background:'+(oneStore?storeColor(fToko.value):"linear-gradient(90deg,#d90429,#ff6b1a)")+'">'+
@@ -1286,7 +1347,7 @@ function render(){
         "Rekap "+qtyLabel+" · "+qty.storeCount+" toko dengan data "+unitLabel:
         "Belum ada data Week "+weekValue())+'</span></div>'+
     '<p class="hero-title">'+esc(heroTitle)+" — "+esc(itemName)+'</p>'+
-    '<div class="hero-body'+(matrixHtml?' has-matrix':'')+'"><div class="hero-main">'+
+    '<div class="hero-main">'+
     '<div class="bigpct"><span class="n" style="color:'+(qty.acvQty==null?"var(--dim)":pctColor(qty.acvQty))+'">'+
       fmtPct(qty.acvQty)+'</span><span class="l">ACV '+qtyLabel.toUpperCase()+'<br>total penjualan ÷ total target</span></div>'+
     /* Target | Penjualan | GAP sejajar sebaris. GAP = penjualan - target,
@@ -1311,7 +1372,7 @@ function render(){
       " · gap "+(qty.actQty-qty.targetQty<0?"-":
         (qty.actQty-qty.targetQty>0?"+":""))+
       fmtRpFull(Math.abs(qty.actQty-qty.targetQty))+".</p>":"")+
-    '</div>'+matrixHtml+'</div>';
+    '</div>'+matrixHtml;
 
 
   /* Detail qty per item, di bawah Rekap QTY per AC. Urutan mengikuti
