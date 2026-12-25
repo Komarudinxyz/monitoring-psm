@@ -456,6 +456,24 @@ td .code{display:inline-block;border-radius:7px;padding:1px 8px;color:#fff;font-
   .rekap-toko td.l{white-space:normal;overflow-wrap:break-word;line-height:1.3}
   .rekap-toko .rowbtn{white-space:normal;overflow-wrap:break-word;line-height:1.3;text-align:left}
   .rekap-toko td .code{font-size:11px;padding:1px 6px;margin-right:5px}
+  /* Rekap per AC di HP: sama seperti Rekap per Toko, kolom nama AC
+     dipersempit dan nama panjang wrap ke baris berikutnya, supaya
+     Karyawan/Tercapai/Tidak/% Tercapai muat 1 layar tanpa scroll
+     menyamping. */
+  .rekap-ac{overflow-x:hidden}
+  .rekap-ac table{table-layout:fixed;width:100%;font-size:12.5px}
+  .rekap-ac th:nth-child(1){width:33%}
+  .rekap-ac th:nth-child(2){width:17%}
+  .rekap-ac th:nth-child(3){width:17%}
+  .rekap-ac th:nth-child(4){width:12%}
+  .rekap-ac th:nth-child(5){width:21%}
+  .rekap-ac th,.rekap-ac td{padding:7px 2px}
+  .rekap-ac thead th{font-size:10.5px;line-height:1.2;white-space:normal;vertical-align:bottom}
+  .rekap-ac th:first-child,.rekap-ac td:first-child{padding-left:2px;padding-right:6px}
+  .rekap-ac th:last-child,.rekap-ac td:last-child{padding-right:2px}
+  .rekap-ac td.l{white-space:normal;overflow-wrap:break-word;line-height:1.3}
+  .rekap-ac .rowbtn{white-space:normal;overflow-wrap:break-word;line-height:1.3;text-align:left}
+  .rekap-ac .pct-badge{min-width:44px;padding:2px 5px}
 }
 .rowbtn{border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;cursor:pointer;
   padding:2px 0;text-align:left;min-height:32px}
@@ -725,7 +743,7 @@ tr.crew4-no td.crew4-total{color:var(--bad-ink)}
 
   <section class="card" id="rekapACCard" aria-label="Rekap per area coordinator">
     <h2>Rekap per AC</h2>
-    <div class="twrap" id="rekapAC"></div>
+    <div class="twrap rekap-ac" id="rekapAC"></div>
   </section>
 
   <section class="card" id="rekapTokoCard" aria-label="Rekap per toko">
